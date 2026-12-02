@@ -7,11 +7,12 @@ Report security concerns privately to the repository maintainer through GitHub's
 
 ## Credential handling
 
-- The server reads the API key from `LSE_API_KEY`.
+- The server reads the API key from the `LSE_API_KEY` environment variable or, when that is unset,
+  from the operating system's credential store, where `lse-data-mcp login` saves it.
 - Credentials must never be committed to the repository.
 - Logs and exception messages must not contain API keys.
 - Every user must supply their own provider credentials.
 
 ## Supported versions
 
-Until the first public release, only the latest commit on `main` is supported.
+Only the latest release on [PyPI](https://pypi.org/project/lse-data-mcp/) is supported.
